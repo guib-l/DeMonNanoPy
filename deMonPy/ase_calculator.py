@@ -264,11 +264,7 @@ class DeMonNano(GetOutputsMixin, Calculator):
             self.results["eigenvalues"] = eps_occ[None, :, :, 0] * Hartree
             self.results["occupations"] = eps_occ[None, :, :, 1]
             kcoords = raw["kpts_coords"]
-            if kcoords.size == 0:
-                # Recent deMonNano does not print the k-point coordinates:
-                # rebuild the full grid (k1 outer loop, k3 inner loop, i/N)
-                grid = np.array(kpts if kpts is not None else demon_parameters["ACTIVE"]["PBC"]["KPTS"])
-                kcoords = np.indices(grid).reshape(3, -1).T / grid
+            
             if len(kcoords) != nkpts:
                 raise OutputParseError(
                     f"{nkpts} k-points read in deMon.out but {len(kcoords)} k-point coordinates"

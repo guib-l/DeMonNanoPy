@@ -638,7 +638,6 @@ class read_output(ModulesMixin, OutputBase):
                 count = True
                 limit = i + nband * PBC_EIG_SCAN_WINDOW_FACTOR
                 nkpt += 1
-                # Fractional coordinates are on the previous non-empty line.
                 # They are optional: a missing or non-numeric line must not
                 # discard the eigenvalues.
                 window = lines[max(0, i - PBC_KCOORD_LOOKBACK):i]
@@ -648,7 +647,6 @@ class read_output(ModulesMixin, OutputBase):
                 except ValueError:
                     kcoords.append([])
 
-            # " -0.790839405237485        2.00000000000000" -- energy, occupation
             if count and i <= limit:
                 li = line.split()
                 try:
